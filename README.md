@@ -13,11 +13,11 @@ In practical terms, this repository supports three tasks:
 
 ## Repository Contents
 
+- 'README.md': This introduction!
 - `Spanish_learning_preprocessed.ipynb`: Main demo notebook for training, testing, and reproducing the key experiment workflow.
 - `preprocess_spanish.py`: Standalone preprocessing script for converting the raw corpus into train/validation text files.
 - `processed/train.txt`: Example processed training split included in the repository.
 - `processed/valid.txt`: Example processed validation split included in the repository.
-- `Training loss values.PNG`: Figure artifact from experimentation.
 
 ## Setup Instructions
 
@@ -59,7 +59,7 @@ pip install transformers datasets accelerate sentencepiece evaluate pandas matpl
 ```
 
 ### Shortcut
-Feel free to use the preprocessed files for running the experiment to save a good amount of time! 
+Feel free to use the preprocessed files [in my google drive](https://drive.google.com/drive/folders/1dLkJYV8A8aN9qgWBd936RLM8INx6vHI7?usp=sharing) for running the experiment to save a good amount of time! 
 
 - `processed/train.txt`
 - `processed/valid.txt`
@@ -72,7 +72,7 @@ This project expects a Spanish text corpus distributed as multiple files named `
 
 ### Where to Download the Dataset
 
-Download the raw Spanish corpus from the Kaggle dataset (at https://www.kaggle.com/datasets/rtatman/120-million-word-spanish-corpus) used in the project. After downloading, unzip the dataset so that the extracted files named `spanishText_*` are placed inside the repository's `data/` directory.
+Download the raw Spanish corpus from this [Kaggle dataset](https://www.kaggle.com/datasets/rtatman/120-million-word-spanish-corpus). After downloading, unzip the dataset so that the extracted files named `spanishText_*` are placed inside the repository's `data/` directory.
 
 Expected layout:
 
@@ -101,7 +101,11 @@ Run preprocessing with:
 python preprocess_spanish.py --data-dir data --output-dir processed --valid-fraction 0.02 --min-chars 120 --max-articles 2000000 --seed 1337
 ```
 
-We mainly ran this script locally to save compute units on Google Colab
+We mainly ran this script locally to save compute units on Google Colab, but you can run on Colab by running 
+```
+!python preprocess_spanish.py --data-dir data --output-dir processed --valid-fraction 0.02 --min-chars 120 --max-articles 2000000 --seed 1337
+```
+
 
 ### Important Preprocessing Parameters
 
